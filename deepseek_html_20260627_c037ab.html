@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Girija Hotel · finest dining</title>
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #fefcf5;
+      color: #2e241f;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- HEADER / NAV ---------- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(190, 150, 120, 0.2);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #3f2a1f;
+    }
+    .logo span {
+      font-weight: 600;
+      color: #b8864b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #3f2a1f;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #b8864b;
+      color: #b8864b;
+    }
+
+    .reserve-btn {
+      background: #b8864b;
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 40px;
+      border-bottom: none !important;
+      transition: 0.25s;
+      font-weight: 500;
+    }
+    .reserve-btn:hover {
+      background: #a06f3a;
+      transform: scale(1.02);
+      color: #fff !important;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 40px 0 60px;
+      gap: 30px;
+    }
+
+    .hero-text {
+      flex: 1 1 400px;
+    }
+    .hero-text .subhead {
+      font-size: 1rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #b8864b;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+    .hero-text h1 {
+      font-size: 3.8rem;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      color: #2e1d14;
+    }
+    .hero-text h1 strong {
+      font-weight: 600;
+      color: #b8864b;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      max-width: 460px;
+      color: #4f3d32;
+      margin-bottom: 32px;
+    }
+    .hero-btn {
+      background: #2e1d14;
+      color: #fefcf5;
+      padding: 14px 42px;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
+      display: inline-block;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .hero-btn i {
+      margin-left: 8px;
+    }
+    .hero-btn:hover {
+      background: #b8864b;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(184, 134, 75, 0.3);
+    }
+
+    .hero-image {
+      flex: 1 1 400px;
+      background: #e7d9cc;
+      height: 340px;
+      border-radius: 40px 40px 40px 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="%23dac9b6"/><circle cx="200" cy="140" r="80" fill="%23b8864b" opacity="0.3"/><circle cx="280" cy="180" r="50" fill="%23b8864b" opacity="0.2"/><circle cx="120" cy="190" r="60" fill="%23b8864b" opacity="0.15"/><path d="M120 220 L280 220 L260 250 L140 250 Z" fill="%23b8864b" opacity="0.25"/><text x="200" y="160" font-family="Georgia" font-size="32" fill="%233f2a1f" text-anchor="middle" opacity="0.6">🍽️</text></svg>');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 20px 40px -12px rgba(60, 40, 30, 0.2);
+      transition: 0.3s;
+    }
+    .hero-image:hover {
+      transform: scale(1.01);
+    }
+
+    /* ---------- SECTION TITLE ---------- */
+    .section-title {
+      text-align: center;
+      margin: 60px 0 30px;
+    }
+    .section-title h2 {
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: #2e1d14;
+    }
+    .section-title h2 span {
+      font-weight: 600;
+      color: #b8864b;
+    }
+    .section-title .line {
+      width: 70px;
+      height: 3px;
+      background: #b8864b;
+      margin: 12px auto 0;
+      border-radius: 10px;
+    }
+
+    /* ---------- MENU CARDS ---------- */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin: 40px 0 20px;
+    }
+
+    .menu-card {
+      background: #fffffffa;
+      padding: 28px 20px 30px;
+      border-radius: 32px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+      transition: 0.3s ease;
+      border: 1px solid #f1e8df;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px -16px rgba(184, 134, 75, 0.2);
+      border-color: #dcc2ad;
+    }
+    .menu-icon {
+      font-size: 2.8rem;
+      color: #b8864b;
+      margin-bottom: 12px;
+    }
+    .menu-card h3 {
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: #2e1d14;
+    }
+    .menu-card p {
+      color: #5f4a3b;
+      margin: 8px 0 14px;
+      font-size: 0.95rem;
+    }
+    .menu-price {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #b8864b;
+      letter-spacing: 1px;
+    }
+
+    /* ---------- SPECIALS / AMBIENCE ---------- */
+    .specials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+      background: #f8f2ea;
+      border-radius: 60px 60px 30px 30px;
+      padding: 50px 30px;
+      margin: 50px 0 30px;
+    }
+    .spec-item {
+      flex: 1 1 180px;
+      text-align: center;
+    }
+    .spec-item i {
+      font-size: 2.8rem;
+      color: #b8864b;
+      margin-bottom: 6px;
+    }
+    .spec-item h4 {
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #2e1d14;
+    }
+    .spec-item p {
+      color: #5f4a3b;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- TESTIMONIAL ---------- */
+    .testimonial {
+      background: #2e1d14;
+      color: #f2e8de;
+      padding: 50px 30px;
+      border-radius: 50px 50px 30px 30px;
+      margin: 30px 0 50px;
+      text-align: center;
+    }
+    .testimonial i {
+      color: #b8864b;
+      font-size: 2.4rem;
+      opacity: 0.6;
+    }
+    .testimonial p {
+      font-size: 1.4rem;
+      font-weight: 300;
+      max-width: 700px;
+      margin: 16px auto 10px;
+      font-style: italic;
+    }
+    .testimonial .author {
+      font-weight: 400;
+      color: #b8864b;
+      letter-spacing: 1px;
+    }
+
+    /* ---------- FOOTER / CONTACT ---------- */
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 40px 0 30px;
+      border-top: 1px solid #e6d7c9;
+      margin-top: 30px;
+      gap: 30px;
+    }
+    .footer-col h4 {
+      font-weight: 400;
+      color: #2e1d14;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+    .footer-col p,
+    .footer-col a {
+      color: #4f3d32;
+      text-decoration: none;
+      display: block;
+      margin: 6px 0;
+      font-size: 0.98rem;
+    }
+    .footer-col a:hover {
+      color: #b8864b;
+    }
+    .footer-social i {
+      font-size: 1.6rem;
+      margin-right: 14px;
+      color: #3f2a1f;
+      transition: 0.2s;
+    }
+    .footer-social i:hover {
+      color: #b8864b;
+      transform: scale(1.1);
+    }
+    .copyright {
+      text-align: center;
+      color: #7a6253;
+      padding: 20px 0 10px;
+      font-size: 0.9rem;
+      border-top: 1px solid #ede3d9;
+      margin-top: 10px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px 22px;
+      }
+      .hero-text h1 {
+        font-size: 2.8rem;
+      }
+      .hero-image {
+        height: 240px;
+      }
+      .section-title h2 {
+        font-size: 2.2rem;
+      }
+      .testimonial p {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .hero-btn {
+        padding: 12px 28px;
+        font-size: 1rem;
+      }
+      .menu-card {
+        padding: 20px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- header / navigation -->
+    <header class="navbar">
+      <div class="logo"><span>Girija</span> Hotel</div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Menu</a>
+        <a href="#">About</a>
+        <a href="#" class="reserve-btn"><i class="fas fa-utensils" style="margin-right: 6px;"></i> Reserve</a>
+      </div>
+    </header>
+
+    <!-- hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="subhead"><i class="fas fa-seedling" style="margin-right: 6px;"></i> authentic taste</div>
+        <h1>Welcome to <strong>Girija</strong><br />where flavour lives</h1>
+        <p>Experience the art of fine dining with handpicked ingredients, rich spices, and the warmth of Indian hospitality.</p>
+        <a href="#" class="hero-btn">Explore menu <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-image"></div>
+    </section>
+
+    <!-- signature dishes -->
+    <div class="section-title">
+      <h2>Our <span>signature</span> selections</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-icon"><i class="fas fa-drumstick-bite"></i></div>
+        <h3>Butter Chicken</h3>
+        <p>creamy tomato gravy, tender chicken, kasuri methi</p>
+        <span class="menu-price">₹ 495</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-icon"><i class="fas fa-bread"></i></div>
+        <h3>Garlic Naan</h3>
+        <p>freshly baked, brushed with garlic &amp; butter</p>
+        <span class="menu-price">₹ 85</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-icon"><i class="fas fa-fish"></i></div>
+        <h3>Kerala Fish Curry</h3>
+        <p>tangy coconut gravy, fresh catch, curry leaves</p>
+        <span class="menu-price">₹ 620</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-icon"><i class="fas fa-mug-hot"></i></div>
+        <h3>Masala Chai</h3>
+        <p>spiced tea, ginger, cardamom &amp; love</p>
+        <span class="menu-price">₹ 120</span>
+      </div>
+    </div>
+
+    <!-- specials / ambience -->
+    <div class="specials">
+      <div class="spec-item">
+        <i class="fas fa-clock"></i>
+        <h4>Open late</h4>
+        <p>until 11:30 PM</p>
+      </div>
+      <div class="spec-item">
+        <i class="fas fa-leaf"></i>
+        <h4>Fresh ingredients</h4>
+        <p>local &amp; seasonal</p>
+      </div>
+      <div class="spec-item">
+        <i class="fas fa-wine-glass-alt"></i>
+        <h4>Bar &amp; cocktails</h4>
+        <p>crafted spirits</p>
+      </div>
+      <div class="spec-item">
+        <i class="fas fa-music"></i>
+        <h4>Live music</h4>
+        <p>weekend evenings</p>
+      </div>
+    </div>
+
+    <!-- testimonial -->
+    <div class="testimonial">
+      <i class="fas fa-quote-left"></i>
+      <p>“Girija Hotel is a hidden gem. Every dish tells a story, and the service makes you feel like family.”</p>
+      <div class="author">— Ananya Sharma, regular guest</div>
+    </div>
+
+    <!-- footer / contact -->
+    <footer>
+      <div class="footer">
+        <div class="footer-col">
+          <h4><span style="color:#b8864b;">Girija</span> Hotel</h4>
+          <p><i class="fas fa-map-pin" style="width:20px;"></i> 42 Lake View Road, Udaipur</p>
+          <p><i class="fas fa-phone-alt" style="width:20px;"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope" style="width:20px;"></i> dine@girijahotel.in</p>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <p>Mon – Sun</p>
+          <p>12:00 – 15:30 · 19:00 – 23:30</p>
+          <p style="margin-top:6px; font-size:0.9rem; opacity:0.8;">(last order 30 min before)</p>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-yelp"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+          <p style="margin-top:12px;"><i class="fas fa-tag"></i> #GirijaHotel</p>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 Girija Hotel · crafted with <i class="fas fa-heart" style="color:#b8864b; margin:0 4px;"></i> in India
+      </div>
+    </footer>
+
+  </div> <!-- container end -->
+</body>
+</html>
